@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: enterprise-app-green
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: enterprise-app-green
+  template:
+    metadata:
+      labels:
+        app: enterprise-app-green
+    spec:
+      containers:
+      - name: enterprise-app
+        image: enterprise-app:green
+        ports:
+        - containerPort: 3000

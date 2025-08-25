@@ -1,0 +1,12 @@
+{
+  "agentName": "EnterpriseHelper",
+  "capabilities": [
+    "User management",
+    "Data analytics",
+    "Security compliance"
+  ],
+  "apiEndpoints": {
+    "getUserData": "/api/users/data",
+    "analyzeFeedback": "/api/feedback/analyze"
+  }
+}

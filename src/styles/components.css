@@ -1,0 +1,48 @@
+/* Component styles */
+.header {
+  @apply bg-white shadow-md;
+}
+
+.header .logo {
+  @apply text-xl font-bold text-blue-600;
+}
+
+.nav-item {
+  @apply text-gray-800 hover:text-blue-600;
+}
+
+.card {
+  @apply bg-white shadow-lg rounded-lg p-4;
+}
+
+.card-header {
+  @apply text-xl font-semibold;
+}
+
+.card-body {
+  @apply mt-2 text-gray-700;
+}
+
+.modal {
+  @apply fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center;
+}
+
+.modal-content {
+  @apply bg-white rounded-lg p-6 shadow-lg;
+}
+
+.table {
+  @apply min-w-full bg-white;
+}
+
+.table th, .table td {
+  @apply px-4 py-2;
+}
+
+.table th {
+  @apply bg-gray-200 text-left;
+}
+
+.table td {
+  @apply border-t;
+}

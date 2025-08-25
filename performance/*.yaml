@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  app:
+    image: node:14
+    deploy:
+      replicas: 3
+      update_config:
+        parallelism: 1
+        delay: 10s
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 512M
+    environment:
+      - NODE_ENV=production
+    networks:
+      - webnet
+
+  redis:
+    image: 'redis:alpine'
+    ports:
+      - '6379:6379'
+    networks:
+      - webnet
+
+  cdn:
+    image: 'nginx:alpine'
+    volumes:
+      - ./assets:/usr/share/nginx/html:ro
+    ports:
+      - '80:80'
+    networks:
+      - webnet
+
+networks:
+  webnet:
+    driver: overlay

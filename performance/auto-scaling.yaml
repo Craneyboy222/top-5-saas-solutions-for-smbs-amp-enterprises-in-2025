@@ -1,0 +1,29 @@
+version: '3.8'
+services:
+  app:
+    image: 'app-image:latest'
+    deploy:
+      mode: replicated
+      replicas: 2
+      labels:
+        - 'traefik.enable=true'
+      resources:
+        limits:
+          cpus: '1'
+          memory: 1024M
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+      update_config:
+        parallelism: 2
+        delay: 10s
+        failure_action: rollback
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 120s
+    networks:
+      - app-net
+networks:
+  app-net:

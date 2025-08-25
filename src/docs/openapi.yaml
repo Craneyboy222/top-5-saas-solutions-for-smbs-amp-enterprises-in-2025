@@ -1,0 +1,77 @@
+openapi: 3.0.0
+info:
+  title: Enterprise SaaS Platform API
+  description: API documentation for the Enterprise SaaS Platform
+  version: 1.0.0
+paths:
+  /api/saas:
+    get:
+      summary: Retrieve a list of SaaS solutions
+      responses:
+        '200':
+          description: A list of SaaS solutions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SaaSSolution'
+    post:
+      summary: Add a new SaaS solution
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: SaaS solution created
+  /api/saas/{id}:
+    get:
+      summary: Retrieve details of a specific SaaS solution
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: SaaS solution details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SaaSSolution'
+  /api/auth/register:
+    post:
+      summary: Register a new user
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
+      responses:
+        '201':
+          description: User registered
+components:
+  schemas:
+    SaaSSolution:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+    User:
+      type: object
+      properties:
+        username:
+          type: string
+        email:
+          type: string
+        password:
+          type: string
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

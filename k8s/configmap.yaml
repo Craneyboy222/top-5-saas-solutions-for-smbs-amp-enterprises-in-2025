@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: enterprise-app-config
+  labels:
+    app: enterprise-app
+data:
+  log_level: 'info'
+  feature_flags: 'new-feature=true'
